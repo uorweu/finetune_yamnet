@@ -1,0 +1,23 @@
+# Phase 1 dependencies for Python 3.12 (use this instead of requirements.txt
+# when you can't install Python 3.11). Install on your laptop/PC, NOT the Pi.
+#
+#   pip install -r requirements-py312.txt
+#   setx TF_USE_LEGACY_KERAS 1      # then reopen the terminal + reactivate venv
+#
+# Why these versions:
+#   * TensorFlow 2.15 has no Python 3.12 wheel, so we use 2.17.x (the newest TF
+#     with broad, stable 3.12 support at the time of writing).
+#   * TF 2.16+ defaults to Keras 3, which is incompatible with TensorFlow Hub.
+#     `tf-keras` is the legacy Keras 2 package; with the env var
+#     TF_USE_LEGACY_KERAS=1 set, tf.keras points to it and the pipeline behaves
+#     exactly as on the TF 2.15 path. tf-keras must match TF's minor version.
+#   * numpy is held below 2.0 for compatibility with TF 2.17 + librosa/numba.
+
+tensorflow==2.17.1
+tf-keras==2.17.0
+tensorflow-hub>=0.16.1
+numpy>=1.26,<2.0
+librosa>=0.10.1
+soundfile>=0.12.1
+scikit-learn>=1.3
+matplotlib>=3.7
