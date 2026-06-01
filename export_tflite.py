@@ -28,11 +28,11 @@ Out:  <that folder>/sssh_head.tflite
 import sys
 from pathlib import Path
 
+import config   # must be first — silences TF logs before tensorflow is imported
+import runs
+
 import numpy as np
 import tensorflow as tf
-
-import config
-import runs
 
 
 def export_head(src_dir=None):

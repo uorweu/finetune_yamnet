@@ -10,6 +10,9 @@ Out:  artifacts/head.keras          (the trained head)
       artifacts/labels.txt          (class index -> name, for deployment)
       artifacts/training_history.png
 """
+import config   # must be first — silences TF logs before tensorflow is imported
+import runs
+
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -17,9 +20,6 @@ import matplotlib.pyplot as plt
 
 import tensorflow as tf
 from sklearn.utils.class_weight import compute_class_weight
-
-import config
-import runs
 
 
 def load_split(name):
@@ -104,3 +104,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

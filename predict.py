@@ -10,11 +10,13 @@ duration).
 Run:  python predict.py path/to/recording.wav
 """
 import sys
+
+import config   # must be first — silences TF logs before tensorflow is imported
+import runs
+
 import numpy as np
 import tensorflow as tf
 
-import config
-import runs
 from audio_utils import embed_file
 
 

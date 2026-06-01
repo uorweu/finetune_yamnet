@@ -6,6 +6,17 @@ and the target class taxonomy. Every other script imports from here so you only
 change settings in one place.
 """
 from pathlib import Path
+import os
+import logging
+import warnings
+
+# Silence TensorFlow's noisy startup output. These env vars MUST be set before
+# tensorflow is ever imported - config.py is always imported first by every
+# script, so this is the one correct place for them.
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")    # hide info, keep errors
+os.environ.setdefault("TF_ENABLE_ONEDNN_OPTS", "0")   # hide the oneDNN notice
+warnings.filterwarnings("ignore")
+logging.getLogger("tensorflow").setLevel(logging.ERROR)
 
 # --------------------------------------------------------------------------- #
 # Paths
@@ -42,6 +53,12 @@ SAMPLE_RATE = 16_000          # YAMNet requires mono 16 kHz, float32 in [-1, 1]
 EMBED_DIM = 1024              # size of the YAMNet embedding vector per frame
 # YAMNet internally frames audio into 0.96 s windows with a 0.48 s hop, so a
 # clip of length T seconds yields roughly (T - 0.96) / 0.48 + 1 frames.
+
+# Download/cache YAMNet INSIDE the project (a .yamnet_cache/ folder here) rather
+# than a system temp dir. After the first download the model lives with the
+# project and loads offline. (TFHUB_CACHE_DIR is read by tensorflow_hub when the
+# model is loaded; config is always imported before that happens.)
+os.environ.setdefault("TFHUB_CACHE_DIR", str(ROOT / ".yamnet_cache"))
 
 # --------------------------------------------------------------------------- #
 # Training hyper-parameters
@@ -166,4 +183,3 @@ CLASSES = {row[0]: row[3] for row in _TAXONOMY}   # name -> disruption tag
 NUM_CLASSES = len(CLASS_NAMES)
 CLASS_TO_INDEX = {name: i for i, name in enumerate(CLASS_NAMES)}
 INDEX_TO_CLASS = {i: name for name, i in CLASS_TO_INDEX.items()}
-

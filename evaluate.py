@@ -12,6 +12,9 @@ Out:  runs/<this_run>_acc<score>/classification_report.txt
       runs/leaderboard.csv                 (one row appended per run)
       artifacts/best_model/                (updated only if this run is the best)
 """
+import config   # must be first — silences TF logs before tensorflow is imported
+import runs
+
 import datetime
 import numpy as np
 import matplotlib
@@ -21,9 +24,6 @@ import matplotlib.pyplot as plt
 import tensorflow as tf
 from sklearn.metrics import (classification_report, confusion_matrix,
                              precision_recall_fscore_support)
-
-import config
-import runs
 
 
 def main():
