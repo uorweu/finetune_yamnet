@@ -275,3 +275,14 @@ predict.py           demo inference with the 0.95 confidence gate
 requirements.txt     pinned deps for the training machine
 ```
 # finetune_yamnet
+
+
+# Running order
+```
+check_setup.py          ← run once to confirm install + see dataset counts
+prepare_dataset.py      ← step 1 every cycle
+train.py                ← step 2
+evaluate.py             ← step 3
+export_tflite.py        ← step 4
+predict.py              ← optional, test a single clip anytime
+```
