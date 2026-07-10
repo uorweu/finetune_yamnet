@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent
 #   dataset/A01_Normal_Speech/clip001.wav
 #   dataset/D01_Keyboard_Typing/clip001.wav
 # Folder names MUST match the keys in CLASSES below (the taxonomy v2.0 IDs).
-DATA_DIR = ROOT / "dataset"
+DATA_DIR = ROOT / "filtered_dataset"
 
 # Cached YAMNet embeddings (computed once by prepare_dataset.py).
 CACHE_DIR = ROOT / "cache"
@@ -133,43 +133,16 @@ CONFIDENCE_THRESHOLD = 0.95
 _TAXONOMY = [
     # GROUP: HUMAN VOICE
     ("A01_Normal_Speech",        "Human Voice",        "HARMONIC",  "high"),
-    ("A02_Whispering",           "Human Voice",        "BROADBAND", "medium"),
-    ("A03_Shout",                "Human Voice",        "HARMONIC",  "high"),
     ("A04_Laughter",             "Human Voice",        "RHYTHMIC",  "high"),
     ("A05_Cough",                "Human Voice",        "TRANSIENT", "medium"),
-    ("A06_Sneeze",               "Human Voice",        "TRANSIENT", "medium"),
-    # GROUP: HUMAN MOVEMENT
     ("B01_Footsteps_Hard_Floor", "Human Movement",     "RHYTHMIC",  "low"),
     ("B02_Chair_Drag",           "Human Movement",     "IMPULSE",   "medium"),
-    ("B03_Door_Slam",            "Human Movement",     "IMPULSE",   "medium"),
-    # GROUP: PAPER & WRITING
     ("C01_Page_Turning",         "Paper & Writing",    "TRANSIENT", "low"),
     ("C02_Pen_Writing",          "Paper & Writing",    "BROADBAND", "low"),
     ("C03_Paper_Rustling",       "Paper & Writing",    "BROADBAND", "low"),
-    # GROUP: ELECTRONIC DEVICES
     ("D01_Keyboard_Typing",      "Electronic Devices", "RHYTHMIC",  "low"),
     ("D02_Mouse_Click",          "Electronic Devices", "IMPULSE",   "low"),
-    ("D03_Phone_Ringtone",       "Electronic Devices", "TONAL",     "high"),
-    ("D04_Phone_Vibration",      "Electronic Devices", "RHYTHMIC",  "medium"),
-    ("D05_Device_Fan",           "Electronic Devices", "BROADBAND", "low"),
-    ("D06_Notification_Beep",    "Electronic Devices", "TONAL",     "medium"),
-    # GROUP: HVAC & BUILDING
     ("E01_AC_Hum",               "HVAC & Building",    "BROADBAND", "none"),
-    ("E02_Electrical_Buzz",      "HVAC & Building",    "TONAL",     "low"),
-    # GROUP: ALERTS & SIGNALS
-    ("F01_Fire_Alarm",           "Alerts & Signals",   "TONAL",     "high"),
-    ("F02_PA_Announcement",      "Alerts & Signals",   "HARMONIC",  "high"),
-    ("F03_Security_Gate_Beep",   "Alerts & Signals",   "TONAL",     "medium"),
-    # GROUP: FOOD & DRINK
-    ("G01_Eating_Crunching",     "Food & Drink",       "IMPULSE",   "medium"),
-    ("G02_Liquid_Drink",         "Food & Drink",       "BROADBAND", "low"),
-    # GROUP: ENVIRONMENTAL
-    ("H01_Rain_Only",            "Environmental",      "BROADBAND", "none"),
-    ("H02_Thunder_Only",         "Environmental",      "TRANSIENT", "medium"),
-    ("H03_Wind_Only",            "Environmental",      "BROADBAND", "none"),
-    ("H04_Traffic_Passby",       "Environmental",      "BROADBAND", "medium"),
-    ("H05_Car_Horn",             "Environmental",      "TONAL",     "high"),
-    # GROUP: AMBIENT REFERENCE
     ("I01_Silence_Room_Tone",    "Ambient Reference",  "BROADBAND", "none"),
 ]
 
